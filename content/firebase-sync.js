@@ -48,6 +48,7 @@ var FirebaseSync = {
   },
 
   async sendStroke(stroke) {
+    SessionTracker.ownStroke(stroke.tool);
     const url = `${this.baseUrl}/rooms/${this.roomId}/strokes/${stroke.id}.json`;
     try {
       const res = await fetch(url, {
@@ -56,9 +57,13 @@ var FirebaseSync = {
         body: JSON.stringify(stroke)
       });
       // fetch only throws on network errors. A rejected write (HTTP 401/403) must not be silent.
-      if (!res.ok) console.warn('[MeetAnnotate] sync rejected, HTTP', res.status);
+      if (!res.ok) {
+        console.warn('[MeetAnnotate] sync rejected, HTTP', res.status);
+        SessionTracker.syncError('write_' + res.status);
+      }
     } catch (err) {
       console.error('[MeetAnnotate] sync error:', err);
+      SessionTracker.syncError('network');
     }
   },
 
@@ -83,12 +88,16 @@ var FirebaseSync = {
           s => s.userId === this.userId || keep.has(s.id)
         );
         DrawingEngine.redraw();
-        incoming.forEach(stroke => DrawingEngine.addRemoteStroke(stroke)); // 已有的會自動略過
+        incoming.forEach(stroke => {
+          DrawingEngine.addRemoteStroke(stroke); // 已有的會自動略過
+          SessionTracker.peerStroke(stroke.userId);
+        });
       } else {
         // 單筆更新
         const stroke = data.data;
         if (this._isValidStroke(stroke) && stroke.userId !== this.userId) {
           DrawingEngine.addRemoteStroke(stroke);
+          SessionTracker.peerStroke(stroke.userId);
         }
         // null 表示被刪除（撤銷或清除）
         if (stroke === null) {
@@ -102,6 +111,7 @@ var FirebaseSync = {
 
     this.eventSource.addEventListener('cancel', () => {
       console.error('[MeetAnnotate] Firebase connection cancelled');
+      SessionTracker.syncError('cancel');
       this.isConnected = false;
     });
 

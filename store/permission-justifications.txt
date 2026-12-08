@@ -30,6 +30,12 @@ synchronization of drawing annotations between multiple users."
 
 ---
 
+4b. storage
+"Stores a random install ID and the user's choice to turn anonymous
+usage statistics on or off. No browsing data is stored."
+
+---
+
 5. Single Purpose Description
 "Annotate Together allows users to collaboratively draw annotations on
 any webpage in real-time, with automatic activation on Google Meet

@@ -38,6 +38,19 @@
     → Language: English
     → Website: (optional)
 
+== USAGE STATISTICS (v2.2.0+) — DO THESE BEFORE YOU UPLOAD ==
+
+[ ] Firebase rules: allow write-only access to /analytics
+    → see store/firebase-analytics-rules.json, merge into the console rules
+    → test: one event write returns 200, a read without auth returns 401
+[ ] Publish the updated privacy policy (docs/privacy-policy.html)
+[ ] Store dashboard → Privacy practices → Data usage:
+    tick "User activity"; certify not sold, not used for unrelated
+    purposes, not used for credit
+[ ] Update the store description (store/description*.txt)
+[ ] Upload the new version
+[ ] Every month: node scripts/funnel.js --prune 365 (keeps the 12-month promise)
+
 == HOSTING PRIVACY POLICY ==
 
 Option A: GitHub Pages (free)

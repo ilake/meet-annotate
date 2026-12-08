@@ -14,10 +14,10 @@
 </head>
 <body>
   <h1>Privacy Policy</h1>
-  <p class="date">Annotate Together — Last updated: March 2026</p>
+  <p class="date">Annotate Together — Last updated: December 2026</p>
 
   <h2>Overview</h2>
-  <p>Annotate Together is a collaborative drawing tool for web browsers. We are committed to protecting your privacy. This extension collects the minimum data necessary to provide real-time annotation features.</p>
+  <p>Annotate Together is a collaborative drawing tool for web browsers. We are committed to protecting your privacy. This extension collects the minimum data necessary to provide real-time annotation features, plus anonymous usage statistics that you can turn off.</p>
 
   <h2>Data We Collect</h2>
   <p>Annotate Together collects and transmits <strong>only</strong> the following data:</p>
@@ -27,23 +27,39 @@
     <li><strong>Page URL hash:</strong> A numeric hash of the current page URL is used to create a shared "room." The actual URL is not stored.</li>
   </ul>
 
+  <h3>Anonymous usage statistics (you can turn this off)</h3>
+  <p>To learn which parts of the extension to improve, we record these events:</p>
+  <ul>
+    <li>The extension was installed or updated (with the version number)</li>
+    <li>Annotation was turned on, and whether the page is Google Meet (yes or no)</li>
+    <li>You drew your first stroke in a session, and how many seconds that took</li>
+    <li>Another person drew on the same page during your session</li>
+    <li>A session ended: its length in seconds, how many strokes you drew with each tool (pen, line, text, laser, ...), how many times you used undo and clear, and how many other people drew</li>
+    <li>An error: the extension could not start on a page, or could not sync</li>
+  </ul>
+  <p>Each event carries a random install ID created by the extension (e.g., "i-abc123-xyz789"), a random session ID, the extension version and the time. These IDs are not linked to your identity, your Google account or the drawing user ID.</p>
+  <p>Usage statistics never include page URLs, the page URL hash, page content, or your drawings.</p>
+  <p><strong>To turn it off:</strong> right-click the extension icon, choose <em>Options</em>, and uncheck "Send anonymous usage statistics".</p>
+
   <h2>Data We Do NOT Collect</h2>
   <ul>
     <li>Personal information (name, email, address)</li>
     <li>Browsing history</li>
     <li>Page content or screenshots</li>
     <li>Cookies or login credentials</li>
-    <li>Analytics or usage tracking data</li>
+    <li>Page URLs in usage statistics</li>
   </ul>
 
   <h2>How Data Is Used</h2>
-  <p>Drawing data is sent to Firebase Realtime Database (hosted by Google) solely for the purpose of synchronizing annotations between users viewing the same page. Anyone who opens the same page with the extension turned on can see the drawings made there. Data is used for no other purpose.</p>
+  <p>Drawing data is sent to Firebase Realtime Database (hosted by Google) solely for the purpose of synchronizing annotations between users viewing the same page. Anyone who opens the same page with the extension turned on can see the drawings made there.</p>
+  <p>Usage statistics are stored in the same Firebase database. Only the developer can read them. We use them only to count how people use the extension and where they get stuck, so we can improve it. We do not sell them, share them, or use them for advertising.</p>
 
   <h2>Data Retention</h2>
   <ul>
     <li>Drawing data is <strong>temporary</strong>. Your own drawings are deleted when you turn annotation off or leave the page.</li>
     <li>Drawings older than <strong>1 hour</strong> are no longer shown. Data left behind, for example after a browser crash, is not guaranteed to be deleted automatically.</li>
-    <li>No long-term data storage occurs.</li>
+    <li>Drawing data is not stored long-term.</li>
+    <li>Usage statistics are kept for up to 12 months, then deleted.</li>
   </ul>
 
   <h2>Third-Party Services</h2>
@@ -54,6 +70,7 @@
   <ul>
     <li><strong>activeTab:</strong> Required to detect the current page for annotation overlay.</li>
     <li><strong>scripting:</strong> Required to inject the annotation canvas and toolbar into web pages.</li>
+    <li><strong>storage:</strong> Stores the random install ID and your usage-statistics setting.</li>
     <li><strong>Host permissions (Firebase):</strong> Required to sync drawing data between users in real-time.</li>
   </ul>
 

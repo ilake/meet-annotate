@@ -1,0 +1,16 @@
+{
+  "rules": {
+    "analytics": {
+      ".read": false,
+      "events": {
+        "$day": {
+          ".validate": "$day.matches(/^\\d{4}-\\d{2}-\\d{2}$/)",
+          "$id": {
+            ".write": "!data.exists()",
+            ".validate": "newData.hasChildren(['e', 'iid', 'v', 'ts']) && newData.child('e').isString() && newData.child('e').val().length <= 32 && newData.child('iid').isString() && newData.child('iid').val().length <= 40 && newData.child('ts').val() === now"
+          }
+        }
+      }
+    }
+  }
+}

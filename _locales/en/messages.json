@@ -4,5 +4,14 @@
   },
   "extDescription": {
     "message": "Real-time collaborative screen annotation. Click the icon to start drawing on any webpage."
+  },
+  "optShareUsage": {
+    "message": "Send anonymous usage statistics"
+  },
+  "optShareUsageHelp": {
+    "message": "Helps us find what to improve. We count events such as \"annotation turned on\", \"first stroke drawn\" and \"another person drew too\", with session length, which tools you used, and number of people. We never send page URLs, page content or your drawings."
+  },
+  "optSaved": {
+    "message": "Saved. Applies the next time you turn annotation on."
   }
 }

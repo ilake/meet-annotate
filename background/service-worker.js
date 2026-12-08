@@ -1,10 +1,14 @@
 // This worker keeps NO state. Chrome stops service workers after ~30s idle,
 // so "is annotation on?" is asked from the page itself on every click.
 
+importScripts('/shared/constants.js', '/shared/analytics.js');
+
 const RESTRICTED_URL = /^(chrome|chrome-extension|edge|about|devtools|view-source):|^https:\/\/(chromewebstore\.google\.com|chrome\.google\.com\/webstore)/i;
 
 const CONTENT_FILES = [
   'shared/constants.js',
+  'shared/analytics.js',
+  'content/session-tracker.js',
   'content/coordinate-normalizer.js',
   'content/room-manager.js',
   'content/firebase-sync.js',
@@ -37,6 +41,7 @@ chrome.action.onClicked.addListener(async (tab) => {
   // Pages Chrome does not allow extensions to touch (chrome://, Web Store, ...).
   if (!tab.url || RESTRICTED_URL.test(tab.url)) {
     setBadge(tab.id, '!', '#F44336');
+    Analytics.track('error', { where: 'restricted_page' });
     return;
   }
 
@@ -53,6 +58,15 @@ chrome.action.onClicked.addListener(async (tab) => {
   } catch (e) {
     console.warn('[Annotate Together] Cannot start on this page:', e && e.message);
     setBadge(tab.id, '!', '#F44336');
+    Analytics.track('error', { where: 'inject' });
+  }
+});
+
+// install: a new user. update: an existing user moved to a new version
+// (the only way we see the users who installed before analytics existed).
+chrome.runtime.onInstalled.addListener((details) => {
+  if (details.reason === 'install' || details.reason === 'update') {
+    Analytics.track(details.reason, { from: details.previousVersion || '' });
   }
 });
 

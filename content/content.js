@@ -10,6 +10,10 @@
     return;
   }
 
+  // 匿名使用統計（使用者可在 Options 關閉）
+  Analytics.load();
+  SessionTracker.start();
+
   const roomId = RoomManager.getRoomId();
   const userId = RoomManager.getUserId();
   console.log(`[ScreenAnnotate] Room: ${roomId}, User: ${userId}`);
@@ -22,9 +26,10 @@
   DrawingEngine.init(CanvasOverlay.canvas, CanvasOverlay.ctx, userId);
 
   // 關閉：只刪「我自己的」筆畫，別人的留著
-  function deactivate() {
+  function deactivate(reason) {
     if (!window._screenAnnotateActive) return;
     window._screenAnnotateActive = false;
+    SessionTracker.end(reason);
     chrome.runtime.onMessage.removeListener(onMessage);
     window.removeEventListener('beforeunload', onUnload);
     FirebaseSync.deleteStrokes(DrawingEngine.ownStrokeIds());
@@ -33,11 +38,12 @@
   }
 
   function onMessage(msg) {
-    if (msg && msg.type === 'ANNOTATE_OFF') deactivate();
+    if (msg && msg.type === 'ANNOTATE_OFF') deactivate('off');
   }
 
   // 離開頁面：同樣只刪自己的筆畫（keepalive 確保頁面關閉前送出）
   function onUnload() {
+    SessionTracker.end('unload');
     FirebaseSync.deleteStrokes(DrawingEngine.ownStrokeIds(), { keepalive: true });
     FirebaseSync.disconnect();
     CanvasOverlay.destroy();
@@ -48,7 +54,7 @@
 
   // 工具列的 Close 按鈕
   CanvasOverlay.onClose = () => {
-    deactivate();
+    deactivate('close');
     try { chrome.runtime.sendMessage({ type: 'ANNOTATE_CLOSED' }); } catch (e) {}
   };
 })();

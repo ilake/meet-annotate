@@ -331,6 +331,7 @@ var DrawingEngine = {
       if (this.allStrokes[i].userId === this.userId) {
         const removed = this.allStrokes.splice(i, 1)[0];
         FirebaseSync.deleteStroke(removed.id);
+        SessionTracker.undo();
         const { w, h } = this._canvasSize();
         this.ctx.clearRect(0, 0, w, h);
         this.redrawAll(this.ctx, this.canvas.width, this.canvas.height);
@@ -342,6 +343,7 @@ var DrawingEngine = {
   clearMine() {
     if (!this.canvas || !this.ctx) return;
     const mine = this.allStrokes.filter(s => s.userId === this.userId);
+    if (mine.length) SessionTracker.clear();
     mine.forEach(s => FirebaseSync.deleteStroke(s.id));
     this.allStrokes = this.allStrokes.filter(s => s.userId !== this.userId);
     const { w, h } = this._canvasSize();
