@@ -37,14 +37,15 @@ usage statistics on or off. No browsing data is stored."
 ---
 
 5. Single Purpose Description
-"Annotate Together allows users to collaboratively draw annotations on
-any webpage in real-time, with automatic activation on Google Meet
-screen shares."
+"Annotate Together lets several people draw annotations on the same
+webpage together in real time. It starts only when the user clicks the
+extension icon on a page, and stops when they click the icon again or
+close the toolbar."
 
 ---
 
-6. Why does your extension need to run on meet.google.com?
-"The extension automatically detects Google Meet screen sharing and
-overlays a collaborative annotation canvas on the shared screen,
-allowing meeting participants to draw and highlight content together
-in real-time."
+6. Google Meet (only if the review asks about meet.google.com)
+"The extension does not request access to meet.google.com and does not
+start on Google Meet by itself. It runs on a page only after the user
+clicks the extension icon there (activeTab). On a Meet page it then
+works the same as on any other page."
