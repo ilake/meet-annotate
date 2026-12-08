@@ -31,8 +31,9 @@ synchronization of drawing annotations between multiple users."
 ---
 
 4b. storage
-"Stores a random install ID and the user's choice to turn anonymous
-usage statistics on or off. No browsing data is stored."
+"Stores a random install ID, the user's choice to turn anonymous usage
+statistics on or off, and whether the rating prompt was already shown
+or answered. No browsing data, page content or URLs are stored."
 
 ---
 
