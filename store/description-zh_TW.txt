@@ -1,4 +1,4 @@
-Annotate Together — 即時多人協作螢幕標註工具 by TutorNetworking
+Annotate Together — 螢幕畫筆，和別人即時一起畫。by TutorNetworking
 
 在任何網頁上與他人即時協作標註。點擊擴充功能圖示即可開始，多人可以同時在同一個畫面上畫畫、標記、註解。
 

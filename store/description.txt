@@ -1,4 +1,4 @@
-Annotate Together — Real-time Collaborative Screen Drawing Tool by TutorNetworking
+Annotate Together — Draw on Screen with Others, in Real Time. By TutorNetworking
 
 Annotate any webpage together in real-time. Click the extension icon to start, then multiple people can draw, highlight, and mark up the same screen simultaneously.
 

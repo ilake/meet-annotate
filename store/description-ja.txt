@@ -1,4 +1,4 @@
-Annotate Together — リアルタイム共同画面注釈ツール by TutorNetworking
+Annotate Together — みんなで画面にリアルタイムで書き込み。by TutorNetworking
 
 ウェブページ上でリアルタイムに共同注釈。複数人が同じ画面に同時に描画・マーキング・注釈できます。画面共有の操作権限は不要です。
 

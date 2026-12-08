@@ -33,7 +33,7 @@
     → One-time $5 USD registration fee
 
 [ ] Store listing fields
-    → Name: Screen Annotate
+    → Name: comes from _locales/*/messages.json (extName), not typed here
     → Category: Productivity
     → Language: English
     → Website: (optional)
