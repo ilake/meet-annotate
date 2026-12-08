@@ -1,25 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <!-- Background: rounded square -->
-  <rect x="4" y="4" width="120" height="120" rx="24" fill="#4285F4"/>
-
-  <!-- Pen 1 (left, red) - tilted -->
-  <g transform="translate(34, 28) rotate(-10, 20, 40)">
-    <rect x="14" y="0" width="12" height="52" rx="2" fill="#EA4335"/>
-    <polygon points="14,52 26,52 20,68" fill="#FDD663"/>
-    <rect x="14" y="0" width="12" height="8" rx="2" fill="#D93025"/>
+  <rect x="6" y="6" width="116" height="116" rx="30" fill="#1E2240"/>
+  <!-- person A: coral stroke ending in a cursor -->
+  <path d="M24 90 C 36 60, 52 56, 60 70 S 78 80, 84 52" fill="none" stroke="#FF6B57" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- person B: teal stroke ending in a cursor -->
+  <path d="M26 38 C 42 34, 50 72, 70 82" fill="none" stroke="#2EC4B6" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- cursors: arrow tip sits on the stroke end -->
+  <g transform="translate(84 50) scale(0.82) rotate(-15)">
+    <path d="M0 0 L0 30 L8 23 L14 36 L20 33 L14 21 L25 20 Z" fill="#FF6B57" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round"/>
   </g>
-
-  <!-- Pen 2 (right, green) - tilted other way -->
-  <g transform="translate(68, 28) rotate(10, 20, 40)">
-    <rect x="14" y="0" width="12" height="52" rx="2" fill="#34A853"/>
-    <polygon points="14,52 26,52 20,68" fill="#FDD663"/>
-    <rect x="14" y="0" width="12" height="8" rx="2" fill="#1E8E3E"/>
+  <g transform="translate(70 80) scale(0.82) rotate(-15)">
+    <path d="M0 0 L0 30 L8 23 L14 36 L20 33 L14 21 L25 20 Z" fill="#2EC4B6" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round"/>
   </g>
-
-  <!-- Stroke line connecting (collaboration) -->
-  <path d="M28 100 Q44 82 64 90 Q84 98 100 80" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.9"/>
-
-  <!-- Small dots (multiple users drawing) -->
-  <circle cx="28" cy="100" r="4" fill="#EA4335"/>
-  <circle cx="100" cy="80" r="4" fill="#34A853"/>
 </svg>
