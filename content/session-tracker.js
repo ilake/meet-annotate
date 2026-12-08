@@ -23,6 +23,7 @@ var SessionTracker = {
     this.clears = 0;
     this.ended = false;
     this._syncErrorSent = false;
+    RatingPrompt.reset();
     Analytics.track('open', { sid: this.sid, meet: this.meet });
   },
 
@@ -39,6 +40,7 @@ var SessionTracker = {
         secs: (Date.now() - this.startedAt) / 1000
       });
     }
+    RatingPrompt.check(this);
   },
 
   undo() { if (this.sid && !this.ended) this.undos++; },
@@ -50,6 +52,7 @@ var SessionTracker = {
     if (this.peers.size === 1) {
       Analytics.track('peer_joined', { sid: this.sid, meet: this.meet });
     }
+    RatingPrompt.check(this);
   },
 
   // One error event per session is enough to count how often sync breaks.
@@ -63,6 +66,7 @@ var SessionTracker = {
   end(reason) {
     if (!this.sid || this.ended) return;
     this.ended = true;
+    RatingPrompt.teardown();
     const props = {
       sid: this.sid,
       meet: this.meet,

@@ -13,5 +13,14 @@
   },
   "optSaved": {
     "message": "已儲存。下次開啟標註時生效。"
+  },
+  "rateAsk": {
+    "message": "覺得好用嗎？幫我們評個分，讓更多人找到它 ⭐"
+  },
+  "rateYes": {
+    "message": "去評分"
+  },
+  "rateNo": {
+    "message": "不用了"
   }
 }

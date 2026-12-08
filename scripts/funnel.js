@@ -150,6 +150,12 @@ function report(byDay) {
   const installedOpened = [...daysByUser.keys()].filter((id) => installIds.has(id));
   console.log(`new installs that ever opened: ${installedOpened.length} / ${installIds.size}  (${pct(installedOpened.length, installIds.size)})\n`);
 
+  console.log('== Rating prompt ==');
+  const shown = of('rate_prompt_shown').length;
+  const clicked = of('rate_prompt_clicked').length;
+  const dismissed = of('rate_prompt_dismissed').length;
+  console.log(`shown: ${shown}, clicked "Rate": ${clicked} (${pct(clicked, shown)}), "No thanks": ${dismissed} (${pct(dismissed, shown)})\n`);
+
   console.log('== Errors ==');
   const errs = {};
   of('error').forEach((e) => { errs[e.where] = (errs[e.where] || 0) + 1; });

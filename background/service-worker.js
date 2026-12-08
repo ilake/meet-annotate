@@ -9,6 +9,7 @@ const CONTENT_FILES = [
   'shared/constants.js',
   'shared/analytics.js',
   'content/session-tracker.js',
+  'content/rating-prompt.js',
   'content/coordinate-normalizer.js',
   'content/room-manager.js',
   'content/firebase-sync.js',

@@ -13,5 +13,14 @@
   },
   "optSaved": {
     "message": "Saved. Applies the next time you turn annotation on."
+  },
+  "rateAsk": {
+    "message": "Finding Annotate Together useful? A rating helps other people find it ⭐"
+  },
+  "rateYes": {
+    "message": "Rate it"
+  },
+  "rateNo": {
+    "message": "No thanks"
   }
 }

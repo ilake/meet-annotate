@@ -296,7 +296,7 @@ var CanvasOverlay = {
 
     this.toolbar.addEventListener('mousedown', (e) => {
       // 只在 toolbar 背景或 label 上觸發，不攔截按鈕
-      if (e.target.closest('.ma-btn, .ma-color, #ma-size')) return;
+      if (e.target.closest('.ma-btn, .ma-color, #ma-size, #ma-rate')) return;
       dragging = true;
       const rect = this.toolbar.getBoundingClientRect();
       offsetX = e.clientX - rect.left;

@@ -16,6 +16,32 @@
   font-family: 'Google Sans', Roboto, Arial, sans-serif;
 }
 
+/* Pages can style svg/button/input globally (example.com sets
+   svg { margin: -2.75em auto 0; opacity: .55 }). An id selector beats those
+   type selectors, so reset what the toolbar relies on. */
+#ma-toolbar svg {
+  display: block;
+  margin: 0;
+  padding: 0;
+  opacity: 1;
+  position: static;
+  transform: none;
+  flex: none;
+  max-width: none;
+  max-height: none;
+}
+
+#ma-toolbar button,
+#ma-toolbar input {
+  margin: 0;
+  box-sizing: border-box;
+  line-height: normal;
+  text-transform: none;
+  letter-spacing: normal;
+  min-width: 0;
+  min-height: 0;
+}
+
 #ma-toolbar .ma-btn {
   width: 34px;
   height: 34px;
@@ -134,4 +160,48 @@
   font-size: 12px;
   font-weight: 500;
   white-space: nowrap;
+}
+
+/* Rating prompt: sits above the toolbar and moves with it */
+#ma-toolbar #ma-rate {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 14px;
+  background: rgba(32, 33, 36, 0.95);
+  border-radius: 18px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  white-space: nowrap;
+  cursor: default;
+  font-size: 12px;
+  color: #e8eaed;
+}
+
+#ma-toolbar #ma-rate .ma-rate-yes,
+#ma-toolbar #ma-rate .ma-rate-no {
+  font: inherit;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+#ma-toolbar #ma-rate .ma-rate-yes {
+  background: #8ab4f8;
+  color: #202124;
+}
+
+#ma-toolbar #ma-rate .ma-rate-no {
+  background: transparent;
+  color: #9aa0a6;
+}
+
+#ma-toolbar #ma-rate .ma-rate-no:hover {
+  color: #e8eaed;
 }

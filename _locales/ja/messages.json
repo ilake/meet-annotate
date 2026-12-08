@@ -13,5 +13,14 @@
   },
   "optSaved": {
     "message": "保存しました。次に注釈をオンにしたときから反映されます。"
+  },
+  "rateAsk": {
+    "message": "便利だと感じたら、評価をお願いします ⭐"
+  },
+  "rateYes": {
+    "message": "評価する"
+  },
+  "rateNo": {
+    "message": "結構です"
   }
 }
