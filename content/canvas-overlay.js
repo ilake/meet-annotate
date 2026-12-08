@@ -155,8 +155,8 @@ var CanvasOverlay = {
       </button>
       <div class="ma-sep"></div>
       <button id="ma-pen" class="ma-btn ma-tool-active" title="Pen">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="2" y1="22" x2="22" y2="2"/>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 17c2-6 4-8 6-5s3 7 6 3 4-8 6-7"/>
         </svg>
       </button>
       <button id="ma-eraser" class="ma-btn" title="Eraser" data-tool="eraser">
