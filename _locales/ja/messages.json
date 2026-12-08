@@ -22,5 +22,53 @@
   },
   "rateNo": {
     "message": "結構です"
+  },
+  "tbDrawing": {
+    "message": "描画中"
+  },
+  "tbBrowsing": {
+    "message": "閲覧中"
+  },
+  "tbDrawingTip": {
+    "message": "描画中です。クリックするとページを普通に操作できます（クリック・スクロール・入力）。"
+  },
+  "tbBrowsingTip": {
+    "message": "閲覧中です。クリックすると描画に戻ります。"
+  },
+  "tbPen": {
+    "message": "ペン"
+  },
+  "tbEraser": {
+    "message": "消しゴム"
+  },
+  "tbLine": {
+    "message": "直線"
+  },
+  "tbArrow": {
+    "message": "矢印"
+  },
+  "tbRect": {
+    "message": "四角形"
+  },
+  "tbText": {
+    "message": "テキスト"
+  },
+  "tbLaser": {
+    "message": "レーザーポインター（2 秒で消えます）"
+  },
+  "tbWidth": {
+    "message": "線の太さ"
+  },
+  "tbUndo": {
+    "message": "元に戻す (Ctrl+Z)"
+  },
+  "tbClear": {
+    "message": "自分の線を消去"
+  },
+  "tbClose": {
+    "message": "Annotate Together を閉じる"
+  },
+  "textPrompt": {
+    "message": "テキストを入力："
   }
 }

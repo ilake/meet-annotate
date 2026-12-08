@@ -218,7 +218,7 @@ var DrawingEngine = {
 
   // --- 文字 ---
   _handleText(pt, w, h) {
-    const text = prompt('Enter text:');
+    const text = prompt(CanvasOverlay._t('textPrompt'));
     if (!text) return;
 
     const stroke = {

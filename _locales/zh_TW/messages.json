@@ -22,5 +22,53 @@
   },
   "rateNo": {
     "message": "不用了"
+  },
+  "tbDrawing": {
+    "message": "畫圖中"
+  },
+  "tbBrowsing": {
+    "message": "瀏覽中"
+  },
+  "tbDrawingTip": {
+    "message": "正在畫圖。點這裡改回一般操作網頁（點擊、捲動、打字）。"
+  },
+  "tbBrowsingTip": {
+    "message": "正在瀏覽。點這裡繼續畫圖。"
+  },
+  "tbPen": {
+    "message": "畫筆"
+  },
+  "tbEraser": {
+    "message": "橡皮擦"
+  },
+  "tbLine": {
+    "message": "直線"
+  },
+  "tbArrow": {
+    "message": "箭頭"
+  },
+  "tbRect": {
+    "message": "方框"
+  },
+  "tbText": {
+    "message": "文字"
+  },
+  "tbLaser": {
+    "message": "雷射筆（2 秒後消失）"
+  },
+  "tbWidth": {
+    "message": "線條粗細"
+  },
+  "tbUndo": {
+    "message": "復原 (Ctrl+Z)"
+  },
+  "tbClear": {
+    "message": "清除我的筆跡"
+  },
+  "tbClose": {
+    "message": "關閉 Annotate Together"
+  },
+  "textPrompt": {
+    "message": "輸入文字："
   }
 }

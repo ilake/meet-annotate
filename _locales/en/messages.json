@@ -22,5 +22,53 @@
   },
   "rateNo": {
     "message": "No thanks"
+  },
+  "tbDrawing": {
+    "message": "Drawing"
+  },
+  "tbBrowsing": {
+    "message": "Browsing"
+  },
+  "tbDrawingTip": {
+    "message": "Drawing is ON. Click to use the page normally (click, scroll, type)."
+  },
+  "tbBrowsingTip": {
+    "message": "Browsing. Click to draw again."
+  },
+  "tbPen": {
+    "message": "Pen"
+  },
+  "tbEraser": {
+    "message": "Eraser"
+  },
+  "tbLine": {
+    "message": "Line"
+  },
+  "tbArrow": {
+    "message": "Arrow"
+  },
+  "tbRect": {
+    "message": "Rectangle"
+  },
+  "tbText": {
+    "message": "Text"
+  },
+  "tbLaser": {
+    "message": "Laser Pointer (fades in 2s)"
+  },
+  "tbWidth": {
+    "message": "Stroke Width"
+  },
+  "tbUndo": {
+    "message": "Undo (Ctrl+Z)"
+  },
+  "tbClear": {
+    "message": "Clear my drawings"
+  },
+  "tbClose": {
+    "message": "Close Annotate Together"
+  },
+  "textPrompt": {
+    "message": "Enter text:"
   }
 }

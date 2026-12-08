@@ -1,3 +1,23 @@
+// English fallback for toolbar text (used if chrome.i18n has no message).
+var OverlayText = {
+  "tbDrawing": "Drawing",
+  "tbBrowsing": "Browsing",
+  "tbDrawingTip": "Drawing is ON. Click to use the page normally (click, scroll, type).",
+  "tbBrowsingTip": "Browsing. Click to draw again.",
+  "tbPen": "Pen",
+  "tbEraser": "Eraser",
+  "tbLine": "Line",
+  "tbArrow": "Arrow",
+  "tbRect": "Rectangle",
+  "tbText": "Text",
+  "tbLaser": "Laser Pointer (fades in 2s)",
+  "tbWidth": "Stroke Width",
+  "tbUndo": "Undo (Ctrl+Z)",
+  "tbClear": "Clear my drawings",
+  "tbClose": "Close Annotate Together",
+  "textPrompt": "Enter text:"
+};
+
 var CanvasOverlay = {
   canvas: null,
   ctx: null,
@@ -125,15 +145,20 @@ var CanvasOverlay = {
     const btn = document.getElementById('ma-toggle');
     if (btn) {
       btn.classList.toggle('ma-active', this.drawingEnabled);
-      btn.title = this.drawingEnabled
-        ? 'Drawing is ON. Click to use the page normally (click, scroll, type).'
-        : 'Browsing. Click to draw again.';
+      const t = (k) => this._t(k);
+      btn.title = this.drawingEnabled ? t('tbDrawingTip') : t('tbBrowsingTip');
       const label = btn.querySelector('.ma-toggle-label');
-      if (label) label.textContent = this.drawingEnabled ? 'Drawing' : 'Browsing';
+      if (label) label.textContent = this.drawingEnabled ? t('tbDrawing') : t('tbBrowsing');
     }
   },
 
+  // Localized UI text. English fallback if the message is missing.
+  _t(key) {
+    return (chrome.i18n && chrome.i18n.getMessage(key)) || OverlayText[key] || key;
+  },
+
   _createToolbar() {
+    const t = (k) => this._t(k);
     this.toolbar = document.createElement('div');
     this.toolbar.id = 'ma-toolbar';
 
@@ -144,51 +169,51 @@ var CanvasOverlay = {
     this.toolbar.innerHTML = `
       <span class="ma-label">Annotate Together</span>
       <div class="ma-sep"></div>
-      <button id="ma-toggle" class="ma-btn ma-text-btn ma-active" title="Drawing is ON. Click to use the page normally (click, scroll, type).">
+      <button id="ma-toggle" class="ma-btn ma-text-btn ma-active" title="${t('tbDrawingTip')}">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 19l7-7 3 3-7 7-3-3z"/>
           <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
           <path d="M2 2l7.586 7.586"/>
           <circle cx="11" cy="11" r="2"/>
         </svg>
-        <span class="ma-toggle-label">Drawing</span>
+        <span class="ma-toggle-label">${t('tbDrawing')}</span>
       </button>
       <div class="ma-sep"></div>
-      <button id="ma-pen" class="ma-btn ma-tool-active" title="Pen">
+      <button id="ma-pen" class="ma-btn ma-tool-active" title="${t('tbPen')}">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M3 17c2-6 4-8 6-5s3 7 6 3 4-8 6-7"/>
         </svg>
       </button>
-      <button id="ma-eraser" class="ma-btn" title="Eraser" data-tool="eraser">
+      <button id="ma-eraser" class="ma-btn" title="${t('tbEraser')}" data-tool="eraser">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M20 20H7L3 16l9-9 8 8-4 4z"/>
           <line x1="6" y1="11" x2="13" y2="18"/>
         </svg>
       </button>
-      <button id="ma-line" class="ma-btn" title="Line" data-tool="line">
+      <button id="ma-line" class="ma-btn" title="${t('tbLine')}" data-tool="line">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <line x1="4" y1="20" x2="20" y2="4"/>
         </svg>
       </button>
-      <button id="ma-arrow" class="ma-btn" title="Arrow" data-tool="arrow">
+      <button id="ma-arrow" class="ma-btn" title="${t('tbArrow')}" data-tool="arrow">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="4" y1="20" x2="20" y2="4"/>
           <polyline points="10 4 20 4 20 14"/>
         </svg>
       </button>
-      <button id="ma-rect" class="ma-btn" title="Rectangle" data-tool="rect">
+      <button id="ma-rect" class="ma-btn" title="${t('tbRect')}" data-tool="rect">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="3" width="18" height="18" rx="2"/>
         </svg>
       </button>
-      <button id="ma-text" class="ma-btn" title="Text" data-tool="text">
+      <button id="ma-text" class="ma-btn" title="${t('tbText')}" data-tool="text">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="4 7 4 4 20 4 20 7"/>
           <line x1="12" y1="4" x2="12" y2="20"/>
           <line x1="8" y1="20" x2="16" y2="20"/>
         </svg>
       </button>
-      <button id="ma-laser" class="ma-btn" title="Laser Pointer (fades in 2s)" data-tool="laser">
+      <button id="ma-laser" class="ma-btn" title="${t('tbLaser')}" data-tool="laser">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <circle cx="12" cy="12" r="3"/>
           <line x1="12" y1="1" x2="12" y2="4"/>
@@ -200,22 +225,22 @@ var CanvasOverlay = {
       <div class="ma-sep"></div>
       <div id="ma-colors">${colorBtns}</div>
       <div class="ma-sep"></div>
-      <input id="ma-size" type="range" min="1" max="20" value="${DEFAULTS.penWidth}" title="Stroke Width">
+      <input id="ma-size" type="range" min="1" max="20" value="${DEFAULTS.penWidth}" title="${t('tbWidth')}">
       <div class="ma-sep"></div>
-      <button id="ma-undo" class="ma-btn" title="Undo (Ctrl+Z)">
+      <button id="ma-undo" class="ma-btn" title="${t('tbUndo')}">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="1 4 1 10 7 10"/>
           <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
         </svg>
       </button>
-      <button id="ma-clear" class="ma-btn ma-danger" title="Clear my drawings">
+      <button id="ma-clear" class="ma-btn ma-danger" title="${t('tbClear')}">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="3 6 5 6 21 6"/>
           <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
         </svg>
       </button>
       <div class="ma-sep"></div>
-      <button id="ma-close" class="ma-btn" title="Close Annotate Together">
+      <button id="ma-close" class="ma-btn" title="${t('tbClose')}">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <line x1="5" y1="5" x2="19" y2="19"/>
           <line x1="19" y1="5" x2="5" y2="19"/>
