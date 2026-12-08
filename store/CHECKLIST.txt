@@ -1,7 +1,8 @@
 == Chrome Web Store Upload Checklist ==
 
 [x] Extension ZIP file
-    → /Users/iamilake/rails_app/tutor_prj/screen-annotate.zip
+    → dist/annotate-together-<version>.zip (not in git), built with:
+      git archive --format=zip -o dist/annotate-together-<version>.zip HEAD -- . ':(exclude)scripts' ':(exclude)store' ':(exclude)docs' ':(exclude).gitignore'
 
 [x] Store description
     → store/description.txt (copy-paste to store listing)
@@ -28,7 +29,7 @@
     → Large tile: 920x680
     → Marquee: 1400x560
 
-[ ] Developer account
+[x] Developer account
     → https://chrome.google.com/webstore/devconsole
     → One-time $5 USD registration fee
 
@@ -39,17 +40,27 @@
     → Website: (optional)
 
 == USAGE STATISTICS (v2.2.0+) — DO THESE BEFORE YOU UPLOAD ==
+   (all done for 2.2.0, uploaded 2026-12-08)
 
-[ ] Firebase rules: allow write-only access to /analytics
+[x] Firebase rules: allow write-only access to /analytics
     → see store/firebase-analytics-rules.json, merge into the console rules
     → test: one event write returns 200, a read without auth returns 401
-[ ] Publish the updated privacy policy (docs/privacy-policy.html)
-[ ] Store dashboard → Privacy practices → Data usage:
+[x] Publish the updated privacy policy (docs/privacy-policy.html)
+[x] Store dashboard → Privacy practices → Data usage:
     tick "User activity"; certify not sold, not used for unrelated
     purposes, not used for credit
-[ ] Update the store description (store/description*.txt)
-[ ] Upload the new version
-[ ] Every month: node scripts/funnel.js --prune 365 (keeps the 12-month promise)
+[x] Update the store description (store/description*.txt)
+[x] Upload the new version
+
+== AFTER THE REVIEW PASSES ==
+
+[ ] Public listing shows the new version, name and description
+[ ] Public listing's Privacy section lists "User activity"
+    → if it still says no data is collected, save Privacy practices
+      again and resubmit
+
+== EVERY MONTH ==
+[ ] node scripts/funnel.js --prune 365 (keeps the 12-month promise)
 
 == HOSTING PRIVACY POLICY ==
 
