@@ -97,7 +97,9 @@ var DrawingEngine = {
       return;
     }
 
-    this.allStrokes.push(this.currentStroke);
+    // Already drawn on top while drawing. If another person's stroke is newer
+    // (clock difference), it belongs on top: redraw in time order.
+    if (!this._insertByTime(this.currentStroke)) this.redraw();
     FirebaseSync.sendStroke(this.currentStroke);
 
     // 雷射筆：2 秒後自動消失
@@ -231,8 +233,8 @@ var DrawingEngine = {
       timestamp: Date.now()
     };
 
-    this.allStrokes.push(stroke);
-    this._drawText(this.ctx, stroke, w, h);
+    if (this._insertByTime(stroke)) this._drawText(this.ctx, stroke, w, h);
+    else this.redraw();
     FirebaseSync.sendStroke(stroke);
   },
 
@@ -298,6 +300,23 @@ var DrawingEngine = {
     this.allStrokes.forEach(s => this._drawFullStroke(ctx, s, w, h));
   },
 
+  // allStrokes is kept in time order (timestamp, then id). The eraser only
+  // hides strokes drawn before it, so everyone must draw in the same order,
+  // whatever order the strokes arrived in (live, or all at once on join).
+  _byTime(a, b) {
+    return ((a.timestamp || 0) - (b.timestamp || 0)) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+  },
+
+  // Inserts the stroke at its place in time. Returns true if it went to the
+  // end, so it can be drawn on top of the canvas without a full redraw.
+  _insertByTime(stroke) {
+    const arr = this.allStrokes;
+    let i = arr.length;
+    while (i > 0 && this._byTime(arr[i - 1], stroke) > 0) i--;
+    arr.splice(i, 0, stroke);
+    return i === arr.length - 1;
+  },
+
   ownStrokeIds() {
     return this.allStrokes.filter(s => s.userId === this.userId).map(s => s.id);
   },
@@ -313,10 +332,14 @@ var DrawingEngine = {
   addRemoteStroke(stroke) {
     // 斷線重連時伺服器會重送全部筆畫，已經有的不重複加
     if (this.allStrokes.some(s => s.id === stroke.id)) return;
-    this.allStrokes.push(stroke);
+    const atEnd = this._insertByTime(stroke);
     if (!this.canvas || !this.ctx) return;
-    const { w, h } = this._canvasSize();
-    this._drawFullStroke(this.ctx, stroke, w, h);
+    if (atEnd) {
+      const { w, h } = this._canvasSize();
+      this._drawFullStroke(this.ctx, stroke, w, h);
+    } else {
+      this.redraw(); // an older stroke arrived late: draw everything in time order
+    }
 
     // 遠端的雷射筆也要自動消失
     if (stroke.tool === 'laser') {

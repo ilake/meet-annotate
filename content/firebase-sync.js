@@ -79,10 +79,12 @@ var FirebaseSync = {
         // 以快照為準：別人的筆畫只留快照裡有的，自己的筆畫永遠保留。
         const now = Date.now();
         const EXPIRY = 60 * 60 * 1000; // 1 小時
+        // Firebase sends them sorted by key (user id first), not by time.
+        // Sort by time so each one is added at the end (no extra redraws).
         const incoming = Object.values(data.data || {}).filter(stroke =>
           this._isValidStroke(stroke) && stroke.userId !== this.userId &&
           stroke.timestamp && (now - stroke.timestamp) < EXPIRY
-        );
+        ).sort((a, b) => DrawingEngine._byTime(a, b));
         const keep = new Set(incoming.map(s => s.id));
         DrawingEngine.allStrokes = DrawingEngine.allStrokes.filter(
           s => s.userId === this.userId || keep.has(s.id)
