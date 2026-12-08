@@ -317,8 +317,14 @@ var DrawingEngine = {
     return i === arr.length - 1;
   },
 
-  ownStrokeIds() {
-    return this.allStrokes.filter(s => s.userId === this.userId).map(s => s.id);
+  // opts.keepErasers: leave out eraser strokes. Used when annotation is
+  // turned off or the page is left, so what this person erased stays erased
+  // for everyone else (it expires after 1 hour like any stroke).
+  ownStrokeIds(opts) {
+    const keepErasers = !!(opts && opts.keepErasers);
+    return this.allStrokes
+      .filter(s => s.userId === this.userId && !(keepErasers && s.tool === 'eraser'))
+      .map(s => s.id);
   },
 
   // 清掉畫布並重畫所有筆畫
@@ -363,12 +369,15 @@ var DrawingEngine = {
     }
   },
 
+  // Clears my own drawings but keeps my eraser marks, so what I erased of
+  // other people's drawings does not come back for everyone.
   clearMine() {
     if (!this.canvas || !this.ctx) return;
-    const mine = this.allStrokes.filter(s => s.userId === this.userId);
+    const isMineToClear = s => s.userId === this.userId && s.tool !== 'eraser';
+    const mine = this.allStrokes.filter(isMineToClear);
     if (mine.length) SessionTracker.clear();
     mine.forEach(s => FirebaseSync.deleteStroke(s.id));
-    this.allStrokes = this.allStrokes.filter(s => s.userId !== this.userId);
+    this.allStrokes = this.allStrokes.filter(s => !isMineToClear(s));
     const { w, h } = this._canvasSize();
     this.ctx.clearRect(0, 0, w, h);
     this.redrawAll(this.ctx, this.canvas.width, this.canvas.height);

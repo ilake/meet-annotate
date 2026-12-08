@@ -25,14 +25,14 @@
   CanvasOverlay.createFullscreen();
   DrawingEngine.init(CanvasOverlay.canvas, CanvasOverlay.ctx, userId);
 
-  // 關閉：只刪「我自己的」筆畫，別人的留著
+  // 關閉：只刪「我自己的」筆畫，別人的留著。橡皮擦痕跡也留著，擦掉的東西才不會在別人畫面上跑回來
   function deactivate(reason) {
     if (!window._screenAnnotateActive) return;
     window._screenAnnotateActive = false;
     SessionTracker.end(reason);
     chrome.runtime.onMessage.removeListener(onMessage);
     window.removeEventListener('beforeunload', onUnload);
-    FirebaseSync.deleteStrokes(DrawingEngine.ownStrokeIds());
+    FirebaseSync.deleteStrokes(DrawingEngine.ownStrokeIds({ keepErasers: true }));
     FirebaseSync.disconnect();
     CanvasOverlay.destroy();
   }
@@ -44,7 +44,7 @@
   // 離開頁面：同樣只刪自己的筆畫（keepalive 確保頁面關閉前送出）
   function onUnload() {
     SessionTracker.end('unload');
-    FirebaseSync.deleteStrokes(DrawingEngine.ownStrokeIds(), { keepalive: true });
+    FirebaseSync.deleteStrokes(DrawingEngine.ownStrokeIds({ keepErasers: true }), { keepalive: true });
     FirebaseSync.disconnect();
     CanvasOverlay.destroy();
   }

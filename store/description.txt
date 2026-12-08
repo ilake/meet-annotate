@@ -37,7 +37,7 @@ Built for collaboration: tutors and students, designers and clients, teammates i
 
 🔒 PRIVACY-FRIENDLY
 • No user accounts or personal data collected
-• Drawings are temporary: your strokes are removed when you turn annotation off or leave the page
+• Drawings are temporary: your strokes are removed when you turn annotation off or leave the page. Eraser marks stay, so what you erased stays erased for others. Drawings older than 1 hour are not shown to people who open the page later
 • No ads. Only anonymous usage statistics (no URLs, no drawings), and you can turn them off in Options
 
 HOW IT WORKS

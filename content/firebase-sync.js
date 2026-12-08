@@ -81,8 +81,11 @@ var FirebaseSync = {
         const EXPIRY = 60 * 60 * 1000; // 1 小時
         // Firebase sends them sorted by key (user id first), not by time.
         // Sort by time so each one is added at the end (no extra redraws).
+        // My own eraser strokes are kept in Firebase after I turn annotation
+        // off, so take them back too, or what I erased reappears for me only.
         const incoming = Object.values(data.data || {}).filter(stroke =>
-          this._isValidStroke(stroke) && stroke.userId !== this.userId &&
+          this._isValidStroke(stroke) &&
+          (stroke.userId !== this.userId || stroke.tool === 'eraser') &&
           stroke.timestamp && (now - stroke.timestamp) < EXPIRY
         ).sort((a, b) => DrawingEngine._byTime(a, b));
         const keep = new Set(incoming.map(s => s.id));
@@ -92,7 +95,7 @@ var FirebaseSync = {
         DrawingEngine.redraw();
         incoming.forEach(stroke => {
           DrawingEngine.addRemoteStroke(stroke); // 已有的會自動略過
-          SessionTracker.peerStroke(stroke.userId);
+          if (stroke.userId !== this.userId) SessionTracker.peerStroke(stroke.userId);
         });
       } else {
         // 單筆更新
